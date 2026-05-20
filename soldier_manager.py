@@ -1,11 +1,28 @@
 from utils import is_valid_id , is_valid_name
+import json
 
 
 
 
-def add_soldier() -> None:
-    pass
-    
+def add_soldier(soldier_id : int, name: str) -> None:
+
+    with open("data.json", "r") as f: 
+        data = json.load(f)
+
+    single_soldier={
+        "soldier_id" : soldier_id,
+        "name" : name 
+
+    }
+
+    data.append(single_soldier)
+
+    with open("data.json","w" ) as f :
+        json.dump(data, f ,indent =4)
+
+
+   
+
 
 
 
@@ -42,5 +59,5 @@ def get_soldier_info() -> tuple:
             print("Invalid input please try again")
 
 
-print(get_soldier_info())
+
     
