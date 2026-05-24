@@ -63,8 +63,7 @@ def show_soldier_info(soldier_id) -> dict:
             return data[hayal]
     
 
-def update_soldier_duty() -> None :
-    pass
+
 
 def get_soldier_info() -> tuple:
     correct_info = False
@@ -82,11 +81,11 @@ def get_soldier_info() -> tuple:
             
             correct_info = True
 
-            return soldier_id , name.title()
+            return soldier_id, name.title()
         
         except (ValueError, TypeError) :
             print("Invalid input please try again")
 
 
 
-    
+add_soldier(*get_soldier_info())

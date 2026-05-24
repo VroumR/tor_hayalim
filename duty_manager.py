@@ -1,5 +1,5 @@
 import json
-from utils import is_valid_id , is_valid_name , is_valid_status , is_duty_exist_in_list , not_shabat_kodesh, is_duty_available, soldier_has_duty,duty
+from utils import is_valid_id , is_valid_name , is_valid_status , is_duty_exist_in_list , not_shabat_kodesh, is_duty_available, soldier_has_duty_by_day,duty, find_soldier_by_id, soldier_has_this_duty
 
 
 
@@ -10,7 +10,7 @@ def add_duty(duty_name) -> None: #extend the list of duty
 
 def update_soldier_duty(soldier_id , duty_name , day ) -> None :
 
-    if not is_valid_id(soldier_id):
+    if not find_soldier_by_id(soldier_id):
         raise KeyError(f"This soldier id dosen't exist")
 
     if not is_duty_exist_in_list(duty_name):
@@ -22,7 +22,7 @@ def update_soldier_duty(soldier_id , duty_name , day ) -> None :
     if not is_duty_available(duty_name):
         raise ValueError(f"This duty : {duty_name} already take")
     
-    if soldier_has_duty(soldier_id, day) :
+    if soldier_has_duty_by_day(soldier_id, day) :
         raise ValueError(f"This soldier has already duty this day, please come down ")
     
 
@@ -35,14 +35,82 @@ def update_soldier_duty(soldier_id , duty_name , day ) -> None :
             "name": duty_name,
             "day" : day,
            "status" : "pending"}
-            soldier["duties"] = soldier.get("duties") or [] + [new_duty]
+            soldier["duties"] = (soldier.get("duties") or []) + [new_duty]
 
     
     with open("data.json" ,"w") as f :
         json.dump(data , f , indent= 4)
+        print("Add the duty successfully")
 
 
-update_soldier_duty(209118843,"toran","tuesday")
+
+
+    
+def change_status(soldier_id, duty_name , new_status) -> None:
+    if not find_soldier_by_id(soldier_id):
+        raise KeyError(f"This soldier id dosen't exist")
+
+    if not is_duty_exist_in_list(duty_name):
+        raise ValueError(f"This duty dosen't exist : {duty_name}, please add them before ")
+    
+    if not is_valid_status(new_status):
+        raise ValueError("This status is not valid")
+    
+    with open("data.json", "r") as f:
+        data = json.load(f)
+
+    for soldier in data : 
+        for duty in soldier["duties"] : 
+            if duty["name"] == duty_name : 
+                duty["status"] = new_status
+                print("Status changed successfully")
+            else : 
+                print("This duty not fond please try again ")
+            
+
+    with open("data.json", "w") as f : 
+        json.dump(data , f , indent= 4 )
+
+
+
+def remove_duty(soldier_id , duty_name) -> None :
+    if not find_soldier_by_id(soldier_id):
+        raise KeyError(f"This soldier id dosen't exist")
+
+    if not is_duty_exist_in_list(duty_name):
+        raise ValueError(f"This duty dosen't exist : {duty_name}, please add them before ")
+    
+    if not soldier_has_this_duty:
+        raise KeyError("This soldier dont't have this duty")
+    
+    with open("data.json", "r") as f :
+        data = json.load(f)
+
+    for soldier in data :
+        if soldier["soldier_id"] == soldier_id :
+            for duty in soldier["duties"] : 
+                if duty["name"] == duty_name :
+                    soldier["duties"].remove(duty)
+                    print("Remove Duty successffully")
+                    break 
+                    
+            
+
+    
+    with open("data.json", "w") as f : 
+        json.dump(data , f , indent=4)
+                
+
+
+
+    
+    
+
+
+
+
+# update_soldier_duty(209118843,"toran_koma","monday")
+remove_duty(209118843, "toran_koma")
 
 
     

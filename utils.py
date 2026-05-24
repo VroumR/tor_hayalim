@@ -1,7 +1,7 @@
 import json
 
 
-duty = ["callof","toran"]
+duty = ["callof","toran","toran_koma","hatan_bereshit","taroutzhameshkomot"]
 
 def find_soldier_by_id(soldier_id) -> bool:
     with open("data.json", "r") as f:
@@ -19,9 +19,9 @@ def is_duty_exist_in_list(duty_name):
 
 def not_shabat_kodesh(day) -> bool:
     valid_day = ("sunday","monday", "tuesday","wednesday","thursday")
-    return day in valid_day
+    return day.lower() in valid_day
 
-def soldier_has_duty(soldier_id , day ) -> bool :
+def soldier_has_duty_by_day(soldier_id , day ) -> bool :
     with open("data.json" , "r") as f: 
         data = json.load(f)
 
@@ -51,6 +51,21 @@ def is_duty_available(duty_name) -> bool:
                 return False 
     return True 
 
+
+
+def soldier_has_this_duty( soldier_id , duty_name ) -> bool:
+    with open("data.json ", "r") as f :
+        data = json.load(f)
+
+
+    for soldier in data : 
+        if soldier["soldier_id"] == soldier_id:
+            for duty in soldier["duties"]:
+                if duty["name"] == duty_name :
+                    return True
+
+                return False 
+
     
         
    
@@ -62,3 +77,4 @@ def is_valid_status(status) -> bool :
 def is_valid_id(soldier_id) -> bool : #bodek id by len 
     return len(str(soldier_id)) == 9 
  
+
