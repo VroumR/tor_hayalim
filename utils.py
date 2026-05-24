@@ -1,6 +1,8 @@
 import json
 
 
+duty = ["callof","toran"]
+
 def find_soldier_by_id(soldier_id) -> bool:
     with open("data.json", "r") as f:
         data = json.load(f)
@@ -12,14 +14,23 @@ def find_soldier_by_id(soldier_id) -> bool:
     return False
     
     
-
-find_soldier_by_id(33)
+def is_duty_exist_in_list(duty_name):
+    return duty_name in duty
 
 def not_shabat_kodesh(day) -> bool:
-    pass
+    valid_day = ("sunday","monday", "tuesday","wednesday","thursday")
+    return day in valid_day
 
-def soldier_has_duty(id) -> bool :
-    pass
+def soldier_has_duty(soldier_id , day ) -> bool :
+    with open("data.json" , "r") as f: 
+        data = json.load(f)
+
+    for soldier in data :
+        if soldier["soldier_id"] == soldier_id :
+            for duty in soldier.get("duties") or [] :                
+                if duty.get("day") == day:
+                    return True 
+    return False
 
 def is_valid_name(name) -> bool : 
     flag = True
@@ -30,11 +41,23 @@ def is_valid_name(name) -> bool :
     return flag
 
 
+def is_duty_available(duty_name) -> bool:
+    with open("data.json" , "r") as f: 
+        data = json.load(f)
+
+    for soldier in data  :
+        for duty in soldier.get("duties") or []:
+            if duty.get("name") == duty_name:
+                return False 
+    return True 
+
+    
         
    
 
 def is_valid_status(status) -> bool :
-    pass 
+    valid_status =["pending", "completed", "missed"]
+    return status in valid_status
 
 def is_valid_id(soldier_id) -> bool : #bodek id by len 
     return len(str(soldier_id)) == 9 
