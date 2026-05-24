@@ -1,5 +1,19 @@
-def find_soldier_by_id(id) -> bool:
-    pass
+import json
+
+
+def find_soldier_by_id(soldier_id) -> bool:
+    with open("data.json", "r") as f:
+        data = json.load(f)
+    
+    for soldier in data:
+        if soldier["soldier_id"] == soldier_id : 
+            return True 
+        
+    return False
+    
+    
+
+find_soldier_by_id(33)
 
 def not_shabat_kodesh(day) -> bool:
     pass
