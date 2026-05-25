@@ -1,10 +1,39 @@
 [
     {
         "soldier_id": 1234,
-        "name": "hdbh"
+        "name": "hdbh",
+        "duties": []
     },
     {
-        "soldier_id": 1234,
-        "name": "hdbh"
+        "soldier_id": 209118843,
+        "name": "hdbh",
+        "duties": [
+            {
+                "name": "toran",
+                "day": "tuesday",
+                "status": "missed"
+            }
+        ]
+    },
+    {
+        "soldier_id": 123456789,
+        "name": "Avroumi R ",
+        "duties": [
+            {
+                "name": "callof",
+                "day": "tuesday",
+                "status": "pending"
+            }
+        ]
+    },
+    {
+        "soldier_id": 209187646,
+        "name": "Nono",
+        "duties": []
+    },
+    {
+        "soldier_id": 345678901,
+        "name": "Avrouu",
+        "duties" : []
     }
 ]
